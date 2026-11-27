@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffaf8">
+    <meta name="description" content="LogiControl conecta inventario, despacho y rutas en un solo panel de control logístico.">
+    <title>LogiControl | Inventario, despacho y rutas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio" aria-label="LogiControl, ir al inicio">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span class="brand-copy"><strong>Logi<span>Control</span></strong><small>INVENTARIO · DESPACHO · RUTAS</small></span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú"><span></span><span></span></button>
+        <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+          <a href="#inicio">Inicio</a><a href="#como-funciona">Cómo funciona</a><a href="#panel">Panel</a><a href="#inventario">Inventario</a>
+        </nav>
+        <a class="button button-primary header-action" href="#despacho">Procesar despacho <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero section-anchor" id="inicio">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow"><span class="live-dot"></span> Sistema integrado de inventario, despacho y rutas</p>
+            <h1>Tu almacén y tu transporte, <em>por fin conectados.</em></h1>
+            <p class="hero-intro">LogiControl elimina la desconexión entre bodega y flota: cada despacho se valida contra el stock real antes de salir, se asigna a un vehículo y conductor, y se sigue en su ruta. Sin pedidos fantasma, sin camiones esperando mercadería y sin entregas tardías.</p>
+            <div class="hero-actions"><a class="button button-primary" href="#despacho">Procesar despacho <span aria-hidden="true">→</span></a><a class="button button-outline" href="#panel">Ver panel de control</a></div>
+            <ul class="hero-highlights">
+              <li><span class="highlight-icon">✓</span><span>0 despachos sin stock verificado</span></li>
+              <li><span class="highlight-icon">◷</span><span>38% menos retrasos en entregas</span></li>
+              <li><span class="highlight-icon">▦</span><span>Almacén y flota en un solo panel</span></li>
+            </ul>
+          </div>
+          <div class="hero-visual reveal">
+            <img src="public/images/hero-logistica.png" alt="Muelle de carga de un almacén moderno con un camión de reparto" fetchpriority="high">
+            <div class="image-label"><span class="label-check">✓</span><span><strong>Stock verificado</strong><small>DSP-0424 · 120 und · BXR-482</small></span></div>
+            <div class="delivery-chip"><small>Entregas a tiempo</small><strong>96.4%</strong><span>+2.8% este mes</span></div>
+            <span class="visual-index">LOGÍSTICA / 01</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="workflow section-anchor" id="como-funciona">
+        <div class="container">
+          <div class="section-heading"><p class="eyebrow">Cómo funciona <span class="heading-rule"></span></p><h2>Un solo flujo, <em>del estante al cliente.</em></h2><p>LogiControl une los procesos que normalmente viven en hojas de cálculo separadas.</p></div>
+          <ol class="steps-grid">
+            <li class="step-card"><span class="step-number">01</span><span class="step-symbol">▤</span><h3>Inventario en tiempo real</h3><p>Cada producto tiene su stock mínimo y estado. El sistema alerta antes de que algo se agote.</p></li>
+            <li class="step-card"><span class="step-number">02</span><span class="step-symbol">✓</span><h3>Validación de stock</h3><p>Ningún despacho se registra si la cantidad solicitada supera lo disponible en almacén.</p></li>
+            <li class="step-card"><span class="step-number">03</span><span class="step-symbol">↗</span><h3>Asignación de flota</h3><p>Vincula cada salida con la placa del vehículo y su conductor para total trazabilidad.</p></li>
+            <li class="step-card"><span class="step-number">04</span><span class="step-symbol">⌖</span><h3>Control de rutas</h3><p>Sigue cada despacho desde la carga hasta la entrega y detecta retrasos a tiempo.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="control-panel section-anchor" id="panel">
+        <div class="container">
+          <div class="panel-intro"><div><p class="eyebrow">Panel de control <span class="heading-rule"></span></p><h2>Operación logística <em>en vivo.</em></h2><p>Registra un despacho y observa cómo se descuenta el stock y se actualizan los contadores.</p></div><div class="sync-status"><span class="live-dot"></span> Sincronizado con almacén</div></div>
+          <div class="metrics-grid" id="metrics" aria-label="Métricas generales" aria-live="polite"></div>
+
+          <section class="data-panel inventory-panel section-anchor" id="inventario" aria-labelledby="inventory-title">
+            <div class="data-panel-heading"><div><p class="eyebrow">Existencias</p><h3 id="inventory-title">Inventario disponible</h3><p>Control de existencias con alerta de stock mínimo</p></div><label class="search-box"><span class="sr-only">Buscar producto</span><span class="search-icon" aria-hidden="true">⌕</span><input id="inventory-search" type="search" placeholder="Buscar SKU o producto" autocomplete="off"></label></div>
+            <div class="filter-row" role="group" aria-label="Filtrar inventario por estado" id="inventory-filters"></div>
+            <div class="table-scroll"><table class="inventory-table"><thead><tr><th scope="col">SKU</th><th scope="col">Producto</th><th scope="col">Ubicación</th><th scope="col">Stock actual</th><th scope="col" class="numeric">Mínimo</th><th scope="col">Estado</th><th scope="col"><span class="sr-only">Acciones</span></th></tr></thead><tbody id="inventory-rows"></tbody></table></div>
+            <p class="table-footnote" id="inventory-count"></p>
+          </section>
+
+          <div class="operations-grid">
+            <section class="data-panel dispatch-panel section-anchor" id="despacho" aria-labelledby="dispatch-title">
+              <div class="data-panel-heading"><div><p class="eyebrow">Nueva salida</p><h3 id="dispatch-title">Registro de despacho</h3><p>El stock se valida automáticamente antes de confirmar</p></div><span class="form-seal" aria-hidden="true">✓</span></div>
+              <form id="dispatch-form" novalidate>
+                <div class="form-field full-field"><label for="product-select">Producto</label><select id="product-select" name="sku" required><option value="">Selecciona un producto…</option></select><small class="field-error" data-error="sku"></small></div>
+                <div class="form-field"><label for="quantity">Cantidad</label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="0" required><small class="field-hint" id="quantity-hint">Unidades a despachar</small><small class="field-error" data-error="quantity"></small></div>
+                <div class="form-field"><label for="plate">Placa del vehículo</label><input id="plate" name="plate" type="text" placeholder="ABC-123" maxlength="8" autocomplete="off" required><small class="field-hint">Formato: 3 caracteres, guion y 3–4 caracteres</small><small class="field-error" data-error="plate"></small></div>
+                <div class="form-field"><label for="driver">Conductor</label><input id="driver" name="driver" type="text" placeholder="Nombre y apellido" autocomplete="name" required><small class="field-error" data-error="driver"></small></div>
+                <div class="form-field"><label for="route">Ruta</label><select id="route" name="route" required><option value="">Selecciona una ruta…</option></select><small class="field-error" data-error="route"></small></div>
+                <div class="stock-preview full-field" id="stock-preview" aria-live="polite" hidden></div>
+                <div class="form-footer full-field"><p>Al procesar, el stock se descuenta y el despacho pasa a estado “Cargando”.</p><button class="button button-primary" type="submit">Procesar despacho <span aria-hidden="true">→</span></button></div>
+              </form>
+            </section>
+
+            <section class="data-panel dispatch-list-panel" aria-labelledby="dispatch-list-title">
+              <div class="data-panel-heading"><div><p class="eyebrow">Seguimiento de flota</p><h3 id="dispatch-list-title">Despachos activos</h3><p>Seguimiento por vehículo y ruta</p></div><span class="active-count" id="active-count" aria-label="Despachos activos">0</span></div>
+              <div class="dispatch-list" id="dispatch-list" aria-live="polite"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#inicio" aria-label="LogiControl, ir al inicio"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-copy"><strong>Logi<span>Control</span></strong><small>INVENTARIO · DESPACHO · RUTAS</small></span></a><p>Sistema integrado para operaciones que no pueden fallar.</p><small>© 2026 LogiControl. Todos los derechos reservados.</small></div></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

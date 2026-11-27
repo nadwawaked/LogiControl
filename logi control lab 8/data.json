@@ -1,0 +1,25 @@
+{
+  "deliveredEarlierToday": 24,
+  "routes": [
+    "R-01 · Almacén Central → Zona Norte",
+    "R-02 · Almacén Central → Zona Sur",
+    "R-03 · Almacén Central → Parque Industrial",
+    "R-04 · Centro de Distribución → Puerto",
+    "R-05 · Centro de Distribución → Zona Este"
+  ],
+  "products": [
+    { "sku": "LC-1001", "name": "Cajas de cartón corrugado", "category": "Embalaje", "location": "A-01", "stock": 840, "minStock": 200, "unit": "und" },
+    { "sku": "LC-1002", "name": "Pallets de madera estándar", "category": "Carga", "location": "A-04", "stock": 96, "minStock": 120, "unit": "und" },
+    { "sku": "LC-1003", "name": "Film stretch industrial", "category": "Embalaje", "location": "B-02", "stock": 310, "minStock": 80, "unit": "rollos" },
+    { "sku": "LC-1004", "name": "Agua mineral 625 ml", "category": "Consumo", "location": "C-07", "stock": 0, "minStock": 150, "unit": "packs" },
+    { "sku": "LC-1005", "name": "Aceite vegetal 1 L", "category": "Consumo", "location": "C-03", "stock": 1240, "minStock": 300, "unit": "und" },
+    { "sku": "LC-1006", "name": "Detergente industrial 5 kg", "category": "Limpieza", "location": "D-01", "stock": 45, "minStock": 60, "unit": "bolsas" },
+    { "sku": "LC-1007", "name": "Cinta de embalaje 48 mm", "category": "Embalaje", "location": "B-05", "stock": 520, "minStock": 100, "unit": "rollos" },
+    { "sku": "LC-1008", "name": "Arroz extra 50 kg", "category": "Consumo", "location": "E-02", "stock": 210, "minStock": 90, "unit": "sacos" }
+  ],
+  "dispatches": [
+    { "id": "DSP-0421", "sku": "LC-1005", "productName": "Aceite vegetal 1 L", "quantity": 180, "unit": "und", "plate": "BXR-482", "driver": "Carla Méndez", "route": "R-01 · Almacén Central → Zona Norte", "status": "en-ruta", "createdAt": "08:15" },
+    { "id": "DSP-0422", "sku": "LC-1001", "productName": "Cajas de cartón corrugado", "quantity": 120, "unit": "und", "plate": "AKT-209", "driver": "Jorge Salinas", "route": "R-03 · Almacén Central → Parque Industrial", "status": "cargando", "createdAt": "09:02" },
+    { "id": "DSP-0423", "sku": "LC-1008", "productName": "Arroz extra 50 kg", "quantity": 40, "unit": "sacos", "plate": "CFM-715", "driver": "Lucía Paredes", "route": "R-04 · Centro de Distribución → Puerto", "status": "en-ruta", "createdAt": "09:40" }
+  ]
+}
